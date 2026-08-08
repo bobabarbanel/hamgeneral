@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>General Class Flashcards</title>
+<meta name="description" content="Study flashcards for the FCC Amateur Radio General Class (Element 3) license exam, 2023-2027 question pool." />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%2314120d%22/><path d=%22M4 15 Q 8 7 12 15 Q 16 23 20 15%22 stroke=%22%23ffb020%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 24 Q13 10 20 24 Q27 38 33 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="24" r="1.8" fill="currentColor"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">General Class Flashcards</span>
+        <span class="brand-subtitle">2023&ndash;2027 Question Pool</span>
+      </div>
+    </div>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme"></button>
+  </header>
+
+  <main class="main" id="main">
+
+    <section class="progress-panel" aria-label="Study progress">
+      <div class="progress-stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-done">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-pending">429</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-total">429</span>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+      <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="429" aria-valuenow="0" id="progress-bar">
+        <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Deck controls">
+      <div class="control-group">
+        <label class="control-label" for="subelement-filter">Subelement</label>
+        <select id="subelement-filter" class="select">
+          <option value="all">All subelements</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Deck</span>
+        <div class="segmented" role="radiogroup" aria-label="Deck mode">
+          <button class="segmented-option is-active" data-mode="pending" role="radio" aria-checked="true">Pending only</button>
+          <button class="segmented-option" data-mode="all" role="radio" aria-checked="false">All questions</button>
+        </div>
+      </div>
+
+      <div class="control-group control-group-actions">
+        <button class="btn btn-ghost" id="btn-shuffle" title="Reshuffle remaining cards">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20 20 4"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          Shuffle
+        </button>
+        <button class="btn btn-ghost" id="btn-reset" title="Reset all progress">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <section class="deck-area" aria-label="Flashcard">
+      <div class="deck-status">
+        <span id="deck-position">Card 1 of 429</span>
+        <span class="deck-status-dot" id="deck-id-badge">G1A01</span>
+      </div>
+
+      <div class="card-stage">
+        <div class="card" id="card">
+          <div class="card-scroll">
+            <div class="card-topline">
+              <span class="card-id" id="front-id">G1A01</span>
+              <span class="card-subelement" id="front-subelement">Commission's Rules</span>
+            </div>
+            <p class="card-question" id="front-question">Loading question&hellip;</p>
+            <img class="card-figure" id="front-figure" src="" alt="Reference circuit diagram" hidden />
+            <div class="card-choices" id="front-choices" role="group" aria-label="Answer choices"></div>
+            <p class="answer-ref" id="answer-ref" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-actions">
+        <button class="btn btn-pending" id="btn-mark-pending">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+          Still learning
+        </button>
+        <button class="btn btn-done" id="btn-mark-done">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          Got it
+        </button>
+      </div>
+
+      <div class="deck-nav">
+        <button class="btn btn-link" id="btn-skip-prev">&larr; Previous</button>
+        <button class="btn btn-link" id="btn-skip-next">Skip &rarr;</button>
+      </div>
+    </section>
+
+    <section class="empty-state" id="empty-state" hidden>
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg>
+      <h2 id="empty-title">All caught up</h2>
+      <p id="empty-body">Every card in this deck is marked done. Switch to "All questions" to review, or reset progress to start over.</p>
+      <div class="empty-actions">
+        <button class="btn btn-secondary" id="btn-empty-all">Review all questions</button>
+        <button class="btn btn-ghost" id="btn-empty-reset">Reset progress</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built from the 2023&ndash;2027 FCC Element 3 (General Class) question pool, effective 7/01/2023&ndash;6/30/2027 &middot; 429 questions across 10 subelements. Progress is saved on this device only.</p>
+  </footer>
+
+</div>
+
+<div class="sr-only" role="status" aria-live="polite" id="live-region"></div>
+
+<script src="data/subelements.js"></script>
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
